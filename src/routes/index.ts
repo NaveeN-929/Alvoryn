@@ -1,0 +1,56 @@
+import { Router } from 'express';
+import { healthRoutes } from './health.routes';
+import { accountRoutes } from '../modules/accounts/accounts.routes';
+import { authRoutes } from '../modules/auth/routes/auth.routes';
+import { userRoutes } from '../modules/users/routes/user.routes';
+import { organizerRoutes } from '../modules/organizers/routes/organizer.routes';
+import { eventRoutes } from '../modules/events/routes/event.routes';
+import { productCategoryRoutes } from '../modules/product-categories/routes/product-category.routes';
+import { productRoutes } from '../modules/products/routes/product.routes';
+import { orderRoutes } from '../modules/orders/routes/order.routes';
+import { attendeeRoutes } from '../modules/attendees/routes/attendee.routes';
+import { questionRoutes } from '../modules/questions/routes/question.routes';
+import { promoCodeRoutes } from '../modules/promo-codes/routes/promo-code.routes';
+import { messageRoutes } from '../modules/messages/routes/message.routes';
+import { affiliateRoutes } from '../modules/affiliates/routes/affiliate.routes';
+import { eventSettingsRoutes } from '../modules/event-settings/routes/event-settings.routes';
+import webhookRoutes from '../modules/webhooks/routes/webhook.routes';
+import reportRoutes from '../modules/reports/routes/report.routes';
+import imageRoutes from '../modules/images/routes/image.routes';
+import taxFeeRoutes from '../modules/taxes-fees/tax-fee.routes';
+import emailTemplateRoutes from '../modules/email-templates/email-template.routes';
+import adminRoutes from '../modules/admin/admin.routes';
+import { checkInRoutes } from '../modules/check-ins/routes/check-in.routes';
+import { capacityRoutes } from '../modules/capacity-assignments/routes/capacity.routes';
+import { testRoutes } from '../modules/test/routes/test.routes';
+
+const router = Router();
+
+router.use('/health', healthRoutes);
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/accounts', accountRoutes);
+router.use('/organizers', organizerRoutes);
+router.use('/events', eventRoutes);
+router.use('/', productCategoryRoutes);
+router.use('/', productRoutes);
+router.use('/', orderRoutes);
+router.use('/', attendeeRoutes);
+router.use('/', questionRoutes);
+router.use('/', promoCodeRoutes);
+router.use('/', messageRoutes);
+router.use('/', affiliateRoutes);
+router.use('/', eventSettingsRoutes);
+router.use('/', webhookRoutes);
+router.use('/', reportRoutes);
+router.use('/', imageRoutes);
+router.use('/', taxFeeRoutes);
+router.use('/', emailTemplateRoutes);
+router.use('/', adminRoutes);
+router.use('/', messageRoutes);
+router.use('/', checkInRoutes);
+router.use('/', capacityRoutes);
+router.use('/', testRoutes);
+
+export const routes = router;
+
