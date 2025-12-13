@@ -1,7 +1,7 @@
 import { Repository } from 'typeorm';
 import { postgresDataSource } from '../../../infrastructure/database/postgres/data-source';
-import { CheckInList } from '../../../entities/CheckInList';
-import { CheckIn } from '../../../entities/CheckIn';
+import { CheckInList } from '../entities/check-in-list.entity';
+import { CheckIn } from '../entities/check-in.entity';
 import { EventEntity } from '../../events/entities/event.entity';
 import { AttendeeEntity } from '../../attendees/entities/attendee.entity';
 import { UserEntity } from '../../users/entities/user.entity';
@@ -166,7 +166,7 @@ export class CheckInService {
     // Update attendee status back to not checked in
     await this.attendeeRepository.update(checkIn.attendee_id, {
       check_in_status: 'not_checked_in' as any,
-      checked_in_at: null
+      checked_in_at: null as any
     });
 
     const result = await this.checkInRepository.delete(id);

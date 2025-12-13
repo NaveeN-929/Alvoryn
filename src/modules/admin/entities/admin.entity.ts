@@ -121,7 +121,7 @@ export class SystemSetting {
 }
 
 @Entity('user_roles')
-export class UserRole {
+export class AdminUserRole {
   @PrimaryGeneratedColumn()
   id!: number;
 
@@ -169,9 +169,9 @@ export class UserPermission {
   @JoinColumn({ name: 'user_id' })
   user!: UserEntity;
 
-  @ManyToOne(() => UserRole, { nullable: true })
+  @ManyToOne(() => AdminUserRole, { nullable: true })
   @JoinColumn({ name: 'role_id' })
-  role?: UserRole;
+  role?: AdminUserRole;
 
   @CreateDateColumn()
   created_at!: Date;

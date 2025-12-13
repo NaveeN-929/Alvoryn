@@ -71,8 +71,6 @@ export class OrganizerService {
 
   async create(payload: CreateOrganizerInput): Promise<OrganizerEntity> {
     const data = createOrganizerSchema.parse(payload);
-
-    // Generate slug from name
     const slug = this.generateSlug(data.name);
 
     // Check if slug already exists
@@ -81,10 +79,20 @@ export class OrganizerService {
       throw new HttpError(409, 'Organizer with similar name already exists');
     }
 
+    const {
+      timezone, currency,
+      facebook, twitter, instagram, linkedin,
+      account_id,
+      ...restData
+    } = data;
+
     const organizer = this.repository.create({
-      ...data,
+      ...restData,
+      account_id: account_id as any,
       slug,
-      status: OrganizerStatus.ACTIVE
+      status: OrganizerStatus.ACTIVE,
+      settings: { timezone, currency },
+      social_links: { facebook, twitter, instagram, linkedin }
     });
 
     return this.repository.save(organizer);
@@ -99,6 +107,7 @@ export class OrganizerService {
     }
 
     // Update slug if name changes
+    // Update slug if name changes
     if (data.name && data.name !== organizer.name) {
       const newSlug = this.generateSlug(data.name);
       const existing = await this.findBySlug(newSlug);
@@ -108,7 +117,29 @@ export class OrganizerService {
       data.slug = newSlug;
     }
 
-    Object.assign(organizer, data);
+    const {
+      timezone, currency,
+      facebook, twitter, instagram, linkedin,
+      ...restData
+    } = data;
+
+    // Update settings if any relevant fields provided
+    if (timezone || currency) {
+      organizer.settings = { ...organizer.settings, ...(timezone && { timezone }), ...(currency && { currency }) };
+    }
+
+    // Update social_links if any relevant fields provided
+    if (facebook || twitter || instagram || linkedin) {
+      organizer.social_links = {
+        ...organizer.social_links,
+        ...(facebook !== undefined && { facebook }),
+        ...(twitter !== undefined && { twitter }),
+        ...(instagram !== undefined && { instagram }),
+        ...(linkedin !== undefined && { linkedin })
+      };
+    }
+
+    Object.assign(organizer, restData);
     return this.repository.save(organizer);
   }
 

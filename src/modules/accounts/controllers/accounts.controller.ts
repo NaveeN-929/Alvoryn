@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { AccountService } from './services/account.service';
-import { asyncHandler } from '../../utils/async-handler';
+import { AccountService } from '../services/account.service';
+import { asyncHandler } from '../../../utils/async-handler';
 
 const service = new AccountService();
 

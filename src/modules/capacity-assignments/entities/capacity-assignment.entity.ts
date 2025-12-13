@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, JoinColumn, OneToMany } from 'typeorm';
-import { EventEntity } from '../modules/events/entities/event.entity';
-import { ProductEntity } from '../modules/products/entities/product.entity';
+import { EventEntity } from '../../events/entities/event.entity';
+import { ProductEntity } from '../../products/entities/product.entity';
 
 @Entity('capacity_assignments')
 export class CapacityAssignment {
@@ -11,7 +11,7 @@ export class CapacityAssignment {
     name!: string;
 
     @Column({ type: 'text', nullable: true })
-    description?: string;
+    description!: string;
 
     @Column({ type: 'int' })
     capacity!: number;
@@ -26,7 +26,7 @@ export class CapacityAssignment {
     event_id!: number;
 
     @Column({ type: 'json', nullable: true })
-    settings?: any;
+    settings!: any;
 
     @ManyToOne(() => EventEntity, event => event.capacityAssignments)
     @JoinColumn({ name: 'event_id' })

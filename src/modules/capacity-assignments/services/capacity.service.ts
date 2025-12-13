@@ -1,6 +1,6 @@
 import { Repository } from 'typeorm';
 import { postgresDataSource } from '../../../infrastructure/database/postgres/data-source';
-import { CapacityAssignment } from '../../../entities/CapacityAssignment';
+import { CapacityAssignment } from '../entities/capacity-assignment.entity';
 import { EventEntity } from '../../events/entities/event.entity';
 import { ProductEntity } from '../../products/entities/product.entity';
 
@@ -43,10 +43,9 @@ export class CapacityService {
       throw new Error('Event not found');
     }
 
-    const capacityAssignment = this.capacityRepository.create({
-      ...data,
-      used_capacity: 0
-    });
+    const capacityAssignment = this.capacityRepository.create();
+    Object.assign(capacityAssignment, data);
+    capacityAssignment.used_capacity = 0;
 
     return await this.capacityRepository.save(capacityAssignment);
   }
@@ -79,7 +78,7 @@ export class CapacityService {
     // First, remove capacity assignment from all products
     await this.productRepository.update(
       { capacity_assignment_id: id },
-      { capacity_assignment_id: null }
+      { capacity_assignment_id: null as any }
     );
 
     const result = await this.capacityRepository.delete(id);
@@ -114,7 +113,7 @@ export class CapacityService {
 
   async removeProductFromCapacity(productId: number): Promise<ProductEntity | null> {
     await this.productRepository.update(productId, {
-      capacity_assignment_id: null
+      capacity_assignment_id: null as any
     });
 
     return await this.productRepository.findOne({

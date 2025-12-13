@@ -10,8 +10,8 @@ import { EventSettings } from '../../event-settings/entities/event-settings.enti
 import { Webhook } from '../../webhooks/entities/webhook.entity';
 import { Report } from '../../reports/entities/report.entity';
 import { Image } from '../../images/entities/image.entity';
-import { CheckInList } from '../../../entities/CheckInList';
-import { CapacityAssignment } from '../../../entities/CapacityAssignment';
+import { CheckInList } from '../../check-ins/entities/check-in-list.entity';
+import { CapacityAssignment } from '../../capacity-assignments/entities/capacity-assignment.entity';
 
 export enum EventStatus {
   DRAFT = 'draft',

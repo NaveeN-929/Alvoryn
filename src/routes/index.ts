@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { healthRoutes } from './health.routes';
-import { accountRoutes } from '../modules/accounts/accounts.routes';
+import { accountRoutes } from '../modules/accounts/routes/accounts.routes';
 import { authRoutes } from '../modules/auth/routes/auth.routes';
 import { userRoutes } from '../modules/users/routes/user.routes';
 import { organizerRoutes } from '../modules/organizers/routes/organizer.routes';
@@ -17,19 +17,18 @@ import { eventSettingsRoutes } from '../modules/event-settings/routes/event-sett
 import webhookRoutes from '../modules/webhooks/routes/webhook.routes';
 import reportRoutes from '../modules/reports/routes/report.routes';
 import imageRoutes from '../modules/images/routes/image.routes';
-import taxFeeRoutes from '../modules/taxes-fees/tax-fee.routes';
-import emailTemplateRoutes from '../modules/email-templates/email-template.routes';
-import adminRoutes from '../modules/admin/admin.routes';
+import taxFeeRoutes from '../modules/taxes-fees/routes/tax-fee.routes';
+import emailTemplateRoutes from '../modules/email-templates/routes/email-template.routes';
+import adminRoutes from '../modules/admin/routes/admin.routes';
 import { checkInRoutes } from '../modules/check-ins/routes/check-in.routes';
 import { capacityRoutes } from '../modules/capacity-assignments/routes/capacity.routes';
-import { testRoutes } from '../modules/test/routes/test.routes';
 
 const router = Router();
 
 router.use('/health', healthRoutes);
+router.use('/accounts', accountRoutes);
 router.use('/auth', authRoutes);
 router.use('/users', userRoutes);
-router.use('/accounts', accountRoutes);
 router.use('/organizers', organizerRoutes);
 router.use('/events', eventRoutes);
 router.use('/', productCategoryRoutes);
@@ -50,7 +49,5 @@ router.use('/', adminRoutes);
 router.use('/', messageRoutes);
 router.use('/', checkInRoutes);
 router.use('/', capacityRoutes);
-router.use('/', testRoutes);
 
 export const routes = router;
-

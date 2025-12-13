@@ -3,7 +3,7 @@ import { EventEntity } from '../../events/entities/event.entity';
 import { OrderEntity } from '../../orders/entities/order.entity';
 import { ProductEntity } from '../../products/entities/product.entity';
 import { QuestionAnswer } from '../../questions/entities/question-answer.entity';
-import { CheckIn } from '../../../entities/CheckIn';
+import { CheckIn } from '../../check-ins/entities/check-in.entity';
 
 export enum AttendeeStatus {
   ACTIVE = 'active',

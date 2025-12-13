@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { EmailTemplateService } from './email-template.service';
-import { postgresDataSource } from '../../infrastructure/database/postgres/data-source';
-import { EmailTemplate, EmailLog } from './entities/email-template.entity';
+import { EmailTemplateService } from '../services/email-template.service';
+import { postgresDataSource } from '../../../infrastructure/database/postgres/data-source';
+import { EmailTemplate, EmailLog } from '../entities/email-template.entity';
 
 const router = Router();
 const emailTemplateRepository = postgresDataSource.getRepository(EmailTemplate);

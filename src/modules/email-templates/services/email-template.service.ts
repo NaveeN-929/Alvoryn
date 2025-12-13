@@ -1,6 +1,6 @@
 
 import { Repository } from 'typeorm';
-import { EmailTemplate, EmailTemplateType, EmailTemplateStatus, EmailLog } from './entities/email-template.entity';
+import { EmailTemplate, EmailTemplateType, EmailTemplateStatus, EmailLog } from '../entities/email-template.entity';
 import * as nodemailer from 'nodemailer';
 
 export interface CreateEmailTemplateDto {
@@ -95,11 +95,11 @@ export class EmailTemplateService {
   }
 
   async updateTemplate(id: number, data: UpdateEmailTemplateDto): Promise<EmailTemplate> {
-    const template = await this.emailTemplateRepository.findOne({ 
+    const template = await this.emailTemplateRepository.findOne({
       where: { id },
       relations: ['event', 'creator']
     });
-    
+
     if (!template) {
       throw new NotFoundException('Email template not found');
     }
@@ -124,15 +124,15 @@ export class EmailTemplateService {
   }
 
   async getTemplate(id: number): Promise<EmailTemplate> {
-    const template = await this.emailTemplateRepository.findOne({ 
+    const template = await this.emailTemplateRepository.findOne({
       where: { id },
       relations: ['event', 'creator']
     });
-    
+
     if (!template) {
       throw new NotFoundException('Email template not found');
     }
-    
+
     return template;
   }
 
@@ -146,18 +146,18 @@ export class EmailTemplateService {
 
   async getDefaultTemplate(eventId: number, type: EmailTemplateType): Promise<EmailTemplate | null> {
     return await this.emailTemplateRepository.findOne({
-      where: { 
-        event_id: eventId, 
-        type: type, 
-        is_default: true, 
-        status: EmailTemplateStatus.ACTIVE 
+      where: {
+        event_id: eventId,
+        type: type,
+        is_default: true,
+        status: EmailTemplateStatus.ACTIVE
       }
     });
   }
 
   async previewTemplate(id: number, variables: Record<string, any> = {}): Promise<{ subject: string; html_content: string; text_content?: string }> {
     const template = await this.getTemplate(id);
-    
+
     const subject = this.replaceVariables(template.subject, variables);
     const html_content = this.replaceVariables(template.html_content, variables);
     const text_content = template.text_content ? this.replaceVariables(template.text_content, variables) : undefined;
@@ -167,7 +167,7 @@ export class EmailTemplateService {
 
   async sendEmail(data: SendEmailDto): Promise<EmailLog> {
     const template = await this.getTemplate(data.template_id);
-    
+
     if (template.status !== EmailTemplateStatus.ACTIVE) {
       throw new BadRequestException('Template is not active');
     }
@@ -212,20 +212,20 @@ export class EmailTemplateService {
       savedLog.status = 'sent';
       savedLog.message_id = info.messageId;
       savedLog.sent_at = new Date();
-      
+
       return await this.emailLogRepository.save(savedLog);
 
     } catch (error) {
       // Update log with error
       savedLog.status = 'failed';
       savedLog.error_message = error instanceof Error ? error.message : 'Unknown error';
-      
+
       return await this.emailLogRepository.save(savedLog);
     }
   }
 
   async retryFailedEmail(logId: number): Promise<EmailLog> {
-    const log = await this.emailLogRepository.findOne({ 
+    const log = await this.emailLogRepository.findOne({
       where: { id: logId },
       relations: ['template']
     });
@@ -272,7 +272,7 @@ export class EmailTemplateService {
 
   async getEmailLogs(eventId?: number, templateId?: number, status?: string): Promise<EmailLog[]> {
     const where: any = {};
-    
+
     if (eventId) where.event_id = eventId;
     if (templateId) where.template_id = templateId;
     if (status) where.status = status;
@@ -320,21 +320,21 @@ export class EmailTemplateService {
 
   private replaceVariables(content: string, variables: Record<string, any>): string {
     let result = content;
-    
+
     for (const [key, value] of Object.entries(variables)) {
       const regex = new RegExp(`{{\\s*${key}\\s*}}`, 'g');
       result = result.replace(regex, String(value || ''));
     }
-    
+
     return result;
   }
 
   async duplicateTemplate(id: number, newName: string): Promise<EmailTemplate> {
     const original = await this.getTemplate(id);
-    
+
+    const { id: _, ...templateData } = original;
     const duplicated = this.emailTemplateRepository.create({
-      ...original,
-      id: undefined,
+      ...templateData,
       name: newName,
       is_default: false,
       status: EmailTemplateStatus.DRAFT

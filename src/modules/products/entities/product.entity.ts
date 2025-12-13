@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
 import { EventEntity } from '../../events/entities/event.entity';
 import { ProductCategoryEntity } from '../../product-categories/entities/product-category.entity';
-import { CapacityAssignment } from '../../../entities/CapacityAssignment';
+import { CapacityAssignment } from '../../capacity-assignments/entities/capacity-assignment.entity';
 
 export enum ProductType {
   TICKET = 'ticket',

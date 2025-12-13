@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { listAccounts, createAccount } from './accounts.controller';
+import { listAccounts, createAccount } from '../controllers/accounts.controller';
 
 const router = Router();
 

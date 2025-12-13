@@ -37,7 +37,7 @@ export class CheckInController {
       const limit = parseInt(req.query.limit as string) || 20;
 
       const result = await this.checkInService.getCheckInLists(eventId, page, limit);
-      
+
       res.json({
         success: true,
         data: result.data,
@@ -138,7 +138,7 @@ export class CheckInController {
     try {
       const data: CreateCheckInDto = {
         ...req.body,
-        checked_in_by: req.user?.id || 1 // Get from authenticated user
+        checked_in_by: (req as any).user?.id || 1 // Get from authenticated user
       };
 
       const checkIn = await this.checkInService.checkInAttendee(data);
@@ -161,7 +161,7 @@ export class CheckInController {
       const limit = parseInt(req.query.limit as string) || 20;
 
       const result = await this.checkInService.getCheckIns(checkInListId, page, limit);
-      
+
       res.json({
         success: true,
         data: result.data,

@@ -1,9 +1,9 @@
 
 import { Repository, Between } from 'typeorm';
-import { AdminLog, AdminActionType, SystemSetting, UserRole, UserPermission } from './entities/admin.entity';
-import { UserEntity } from '../users/entities/user.entity';
-import { EventEntity } from '../events/entities/event.entity';
-import { OrderEntity } from '../orders/entities/order.entity';
+import { AdminLog, AdminActionType, SystemSetting, AdminUserRole, UserPermission } from '../entities/admin.entity';
+import { UserEntity } from '../../users/entities/user.entity';
+import { EventEntity } from '../../events/entities/event.entity';
+import { OrderEntity } from '../../orders/entities/order.entity';
 
 export interface CreateAdminLogDto {
   action_type: AdminActionType;
@@ -73,12 +73,12 @@ export class AdminService {
   constructor(
     private readonly adminLogRepository: Repository<AdminLog>,
     private readonly systemSettingRepository: Repository<SystemSetting>,
-    private readonly userRoleRepository: Repository<UserRole>,
+    private readonly userRoleRepository: Repository<AdminUserRole>,
     private readonly userPermissionRepository: Repository<UserPermission>,
     private readonly userRepository: Repository<UserEntity>,
     private readonly eventRepository: Repository<EventEntity>,
     private readonly orderRepository: Repository<OrderEntity>,
-  ) {}
+  ) { }
 
   // Admin Logging
   async logAction(data: CreateAdminLogDto): Promise<AdminLog> {
@@ -87,8 +87,8 @@ export class AdminService {
   }
 
   async getAdminLogs(
-    page: number = 1, 
-    limit: number = 50, 
+    page: number = 1,
+    limit: number = 50,
     actionType?: AdminActionType,
     userId?: number,
     eventId?: number,
@@ -96,7 +96,7 @@ export class AdminService {
     endDate?: Date
   ): Promise<{ logs: AdminLog[]; total: number }> {
     const where: any = {};
-    
+
     if (actionType) where.action_type = actionType;
     if (userId) where.admin_user_id = userId;
     if (eventId) where.event_id = eventId;
@@ -116,9 +116,9 @@ export class AdminService {
   // System Settings
   async createOrUpdateSetting(data: SystemSettingDto, updatedBy: number): Promise<SystemSetting> {
     let setting = await this.systemSettingRepository.findOne({ where: { key: data.key } });
-    
+
     const oldValue = setting?.value;
-    
+
     if (setting) {
       Object.assign(setting, { ...data, updated_by: updatedBy });
     } else {
@@ -193,7 +193,7 @@ export class AdminService {
       .take(limit);
 
     if (search) {
-      query.andWhere('(user.first_name ILIKE :search OR user.last_name ILIKE :search OR user.email ILIKE :search)', 
+      query.andWhere('(user.first_name ILIKE :search OR user.last_name ILIKE :search OR user.email ILIKE :search)',
         { search: `%${search}%` });
     }
 
@@ -202,7 +202,7 @@ export class AdminService {
     }
 
     const [users, total] = await query.getManyAndCount();
-    
+
     return { users, total };
   }
 
@@ -255,12 +255,12 @@ export class AdminService {
   }
 
   // Role & Permissions
-  async createRole(data: UserRoleDto): Promise<UserRole> {
+  async createRole(data: UserRoleDto): Promise<AdminUserRole> {
     const role = this.userRoleRepository.create(data);
     return await this.userRoleRepository.save(role);
   }
 
-  async updateRole(id: number, data: Partial<UserRoleDto>): Promise<UserRole> {
+  async updateRole(id: number, data: Partial<UserRoleDto>): Promise<AdminUserRole> {
     const role = await this.userRoleRepository.findOne({ where: { id } });
     if (!role) {
       throw new NotFoundException('Role not found');
@@ -283,7 +283,7 @@ export class AdminService {
     await this.userRoleRepository.delete(id);
   }
 
-  async getAllRoles(): Promise<UserRole[]> {
+  async getAllRoles(): Promise<AdminUserRole[]> {
     return await this.userRoleRepository.find({
       where: { is_active: true },
       order: { name: 'ASC' }
@@ -318,7 +318,7 @@ export class AdminService {
   async getDashboardStats(): Promise<DashboardStats> {
     const currentMonth = new Date();
     const startOfMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
-    
+
     // User stats
     const totalUsers = await this.userRepository.count();
     const activeUsers = await this.userRepository.count({ where: { status: 'active' as any } });
@@ -385,7 +385,7 @@ export class AdminService {
     try {
       // Database connection test
       const dbTest = await this.userRepository.query('SELECT 1');
-      
+
       // Get system stats
       const stats = {
         database: { status: 'healthy', response_time: Date.now() },

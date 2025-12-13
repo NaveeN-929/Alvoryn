@@ -21,10 +21,10 @@ import { Report } from '../../../modules/reports/entities/report.entity';
 import { Image } from '../../../modules/images/entities/image.entity';
 import { Tax, Fee } from '../../../modules/taxes-fees/entities/tax-fee.entity';
 import { EmailTemplate, EmailLog } from '../../../modules/email-templates/entities/email-template.entity';
-import { AdminLog, SystemSetting, UserRole, UserPermission } from '../../../modules/admin/entities/admin.entity';
-import { CheckInList } from '../../../entities/CheckInList';
-import { CheckIn } from '../../../entities/CheckIn';
-import { CapacityAssignment } from '../../../entities/CapacityAssignment';
+import { AdminLog, SystemSetting, AdminUserRole, UserPermission } from '../../../modules/admin/entities/admin.entity';
+import { CheckInList } from '../../../modules/check-ins/entities/check-in-list.entity';
+import { CheckIn } from '../../../modules/check-ins/entities/check-in.entity';
+import { CapacityAssignment } from '../../../modules/capacity-assignments/entities/capacity-assignment.entity';
 
 export const postgresDataSource = new DataSource({
   type: 'postgres',
@@ -37,16 +37,16 @@ export const postgresDataSource = new DataSource({
   ssl: env.postgres.ssl ? { rejectUnauthorized: false } : false,
   synchronize: true, // Enable for development - creates tables automatically
   entities: [
-    AccountEntity, 
-    UserEntity, 
-    OrganizerEntity, 
+    AccountEntity,
+    UserEntity,
+    OrganizerEntity,
     EventEntity,
     ProductCategoryEntity,
     ProductEntity,
     OrderEntity,
     OrderItemEntity,
     AttendeeEntity,
-    
+
     // Feature entities
     Question,
     QuestionAnswer,
@@ -54,31 +54,31 @@ export const postgresDataSource = new DataSource({
     Message,
     Affiliate,
     EventSettings,
-    
+
     // Advanced entities
     Webhook,
     WebhookLog,
     Report,
     Image,
-    
+
     // Financial entities
     Tax,
     Fee,
-    
+
     // Email entities
     EmailTemplate,
     EmailLog,
-    
+
     // Admin entities
     AdminLog,
     SystemSetting,
-    UserRole,
+    AdminUserRole,
     UserPermission,
-    
+
     // Check-in entities
     CheckInList,
     CheckIn,
-    
+
     // Capacity entities
     CapacityAssignment
   ]

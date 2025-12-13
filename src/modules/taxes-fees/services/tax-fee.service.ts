@@ -292,4 +292,27 @@ export class TaxFeeService {
       refundable_fees: fees.filter(f => f.is_refundable).length
     };
   }
+  async bulkUpdateTaxes(eventId: number, taxes: Array<{ id: number } & Partial<Tax>>): Promise<void> {
+    for (const tax of taxes) {
+      if (tax.id) {
+        await this.taxRepository.update({ id: tax.id, event_id: eventId }, tax);
+      }
+    }
+  }
+
+  async bulkUpdateFees(eventId: number, fees: Array<{ id: number } & Partial<Fee>>): Promise<void> {
+    for (const fee of fees) {
+      if (fee.id) {
+        await this.feeRepository.update({ id: fee.id, event_id: eventId }, fee);
+      }
+    }
+  }
+
+  getTaxTypes(): string[] {
+    return Object.values(TaxType);
+  }
+
+  getFeeTypes(): string[] {
+    return Object.values(FeeType);
+  }
 }
